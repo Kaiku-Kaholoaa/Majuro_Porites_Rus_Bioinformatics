@@ -231,11 +231,11 @@ OZ037992.1	81830	81872	1				6	1
 
 Output: *.clusters.txt 
 chromosome	position	cluster		emClass		clusterCause	CovHetOfLastSeed	CovGWHetOfLastSeed 	hetGenOfLastSeed (het individuals at this snp)
-OZ037992.1	81847		1		2			seed			22.846153			19.202976 				P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
-OZ037992.1	81865		1		1			bridge			29.5				20.365719				P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
-OZ037992.1	81870		1		2			seed			28.166666			20.365719				P-rus_259_S173:P-rus_277_S88
-OZ037992.1	82379		2		2			seed			20.566668			20.253172				P-rus_081_S32:P-rus_203_S60:P-rus_268_S81:P-rus_283_S90:P-rus_312_S116
-OZ037992.1	82397		2		2			seed			18.555555			17.348701 				P-rus_203_S60:P-rus_268_S81:P-rus_283_S90:P-rus_312_S116
+OZ037992.1	81847		1		2		seed	22.846153	19.202976	P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
+OZ037992.1	81865		1		1		bridge	29.5	20.365719	P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
+OZ037992.1	81870		1		2		seed	28.166666	20.365719	P-rus_259_S173:P-rus_277_S88
+OZ037992.1	82379		2		2		seed	20.566668	20.253172	P-rus_081_S32:P-rus_203_S60:P-rus_268_S81:P-rus_283_S90:P-rus_312_S116
+OZ037992.1	82397		2		2		seed	18.555555	17.348701 	P-rus_203_S60:P-rus_268_S81:P-rus_283_S90:P-rus_312_S116
 
 Column Notes: 
 emClass:		0 = Single Copy; 1 = unknown; 2 = MultiCopy
