@@ -231,13 +231,15 @@ date
 ```
 
 ## Understanding Final Outputs (Revisited)
+
+```
 Output: *.finalClass.bed
 
 Chromosome	Start		End		type:0-single-copy;1-multi-copy		nSNPs	Cluster (all snps in this region are in cluster [ex: 1])
 OZ037992.1	1		81829	0							97		0
 OZ037992.1	81830	81872	1							6		1
 
-	Output: *.clusters.txt 
+Output: *.clusters.txt 
 chromosome	position	cluster	emClass		clusterCause	CovHetOfLastSeed	CovGWHetOfLastSeed 	hetGenOfLastSeed (individuals that are het at this genotype)
 OZ037992.1	81847	1		2			seed			22.846153			19.202976 				P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
 OZ037992.1	81865	1		1			bridge		29.5				20.365719				P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
@@ -249,3 +251,4 @@ Column Notes:
 emClass: 			0 = Single Copy; 1 = unknown; 2 = MultiCopy
 clusterCause: 		seed = high confident multicopy, hetcov = predicted multicopy due to excess depth,  bridge = uncertain snp that is between multicopies but does not exhibit elevated depth signal 	
 hetGenOfLastSeed: 	if seed, genotype is het; if hetcov or bridge, then the originating seed individuals are heterozygous. (see row 1 and 2, where hetGenOfLastSeed includes same individuals)
+```
