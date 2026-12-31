@@ -31,7 +31,7 @@ Chromosome	Start		End		type:0-single-copy;1-multi-copy		nSNPs	Cluster (all snps 
 OZ037992.1	1		81829	0							97		0
 OZ037992.1	81830	81872	1							6		1
 
-	Output: *.clusters.txt 
+Output: *.clusters.txt 
 chromosome	position	cluster	emClass		clusterCause	CovHetOfLastSeed	CovGWHetOfLastSeed 	hetGenOfLastSeed (individuals that are het at this genotype)
 OZ037992.1	81847	1		2			seed			22.846153			19.202976 				P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
 OZ037992.1	81865	1		1			bridge		29.5				20.365719				P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
@@ -136,7 +136,7 @@ CUTOFF=$(tail -n 1 "${PREFIX}_EMresults.dist")
 echo "Estimated distance cutoff: $CUTOFF"
 ```
 
-## Script 2: Clustering and Depth Analysis
+## Script 2: Clustering, and Final EM Classifications accounting for depth. 
 In our final script we are executing our Step 3: Clustering and Depth Analysis, by using high confidence MC's from Step 2 as seeds. At each seed, we then evaluate the classifications and depths of nearby SNPs to potentially infer the boundaries of the multicopy region. We do this faceted by each chromosome, so we included a configuration file that contains each chromosome's ID and length, so that we can submit an array of jobs for each chromosome. The resulting files have the final EM classifications, as well as cluster information for downstream analyses. 
 
 ```
@@ -229,6 +229,8 @@ java -Xmx48g -jar \
 echo "All three ParaMask steps completed."
 date
 ```
+
+## Understanding Final Outputs (Revisited)
 Output: *.finalClass.bed
 
 Chromosome	Start		End		type:0-single-copy;1-multi-copy		nSNPs	Cluster (all snps in this region are in cluster [ex: 1])
