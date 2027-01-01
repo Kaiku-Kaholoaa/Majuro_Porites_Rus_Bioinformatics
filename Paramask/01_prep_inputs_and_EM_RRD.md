@@ -2,7 +2,7 @@
 Paramask can identify multicopy regions in our Porites Rus genome, which we suspect may be driving the PCA and the non-random association of individuals in our thermally associated subgroup. If we can remove multicopy regions, we expect the PCA to homogenize. If this occurs, then we can hypothesize and even identify specific multicopies present in the thermally associated subgroup that may allow corals to survive in warmer environments.
 
 ## Identifying Multicopy Regions
-1. Paramask uses a combination of analyses to identify potential Multi-Copy (MC) regions, including Heterozygosities, Read Ratio Deviations, and Excess Depth. To elaborate, paramask uses the total population to model expected patterns between the minor allele frequency (MAF) and heterozygosity for both MC and Single Copy (CP) types, while accounting for the effects of inbreeding. SNPs are then classified as SC or MC based on their alignment to the SC or MC patterns of the model. Heterozygosity and MAF are calculated for each SNP across the population, and not for each individual or allele. 
+1. Paramask uses a combination of analyses to identify potential Multi-Copy (MC) regions, including Heterozygosities, Read Ratio Deviations, and Excess Depth. To elaborate, paramask uses the total population to model expected patterns between the minor allele frequency (MAF) and heterozygosity for both MC and Single Copy (SC) types, while accounting for the effects of inbreeding. SNPs are then classified as SC or MC based on their alignment to the SC or MC patterns of the model. Heterozygosity and MAF are calculated for each SNP across the population, and not for each individual or allele. 
 
 2. Paramask also evaluates if a SNP is heterozygous, and if so, compares it’s allele depth to see if metrics are consistent. For a standard heterozygous example, we’d expect 50% of allele 1 and 50% of allele 2, but if instead it finds a heterozygous site that has a skewed allele ratio, like 75% allele 1 and 25% allele 2, then that may be a signal of a multicopy snp that may be collapsing onto a singular reference position and thus may be called as heterozygous, but in reality (for example) this may be one homozygous locus and one duplicated heterozygous locus collapsing onto the same reference region, in which the reference did not contain the multicopy site. 
 
@@ -33,6 +33,13 @@ The Config file contains chrom id and length, for array job. The heterozygositie
 Output: `*.clusters.txt, and *.finalClass.bed`
 
 Examples of both outputs are found at the bottom of the document. 
+
+Please note that the finalClass.bed file uses 1-based inclusive coordinates while traditional bed files use 0-based half-opened coordinates. 
+For example, given bases "ATGCAT", with interest in selecting string "TGC":
+
+1-based `indexing` results in A = 1, T = 2, G = 3 ... T = 6; and to extract string "TGC", you need to use [2,4] where index two is T, three is G, and four (which is included) is C. 
+
+In contrast, 0-based `indexing` starts at the position before the current position. This makes the complete string now 0A1T2C3G4A56T, and to extract string "TGC", you would use [1,4) where index one is T, two is G, three is C, and four (which is excluded) is A. Since the final position is excluded, if you instead used the position for C and did [1,3) your outputted string will be "TG" since index 3 (C) is excluded. 
 
 ## Script 1: Preparing Inputs for Paramask and Identifying Potential MC Regions
 In this step, we first prepare our inputs for Paramask by providing our VCF and calculating our heterozygosity stat file (for Step 2) and creating our depth/coverage files for step 3. After these are created, we conduct step 2: Expectation Maximization and Read Ratio Deviation to classify snps as single copy (EMclass 0), unknown (EMclass 1), or multicopy (EMclass 2). We also estimate a distance cutoff for Step 3: Clustering. 
@@ -168,6 +175,10 @@ echo "Already completed Step 1: Input preparation"
 ######################################################### Step 2: EM and RRD ########################################################
 echo "Already Completed Step 2: EM and RRD"
 
+CUTOFF=$(tail -n 1 "${PREFIX}_EMresults.dist")
+
+echo "Estimated distance cutoff: $CUTOFF"
+
 ######################################################### Step 3: Cluster multicopy SNPs ########################################################
 echo "Preparing Individual SNP Coverage and EM hetereozygosity files, faceted by chr"
 
@@ -230,7 +241,7 @@ OZ037992.1	1	81829	0				97	0
 OZ037992.1	81830	81872	1				6	1
 
 Output: *.clusters.txt 
-chromosome	position	cluster		emClass		clusterCause	CovHetOfLastSeed	CovGWHetOfLastSeed 	hetGenOfLastSeed (het individuals at this snp)
+chromosome	position	cluster		emClass		clusterCause	CovHetOfLastSeed	CovGWHetOfLastSeed 	hetGenOfLastSeed (het individuals at associated seed snp)
 OZ037992.1	81847		1		2		seed		22.846153		19.202976		P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
 OZ037992.1	81865		1		1		bridge		29.5			20.365719		P-rus_023_S26:P-rus_239_S172:P-rus_259_S173:P-rus_277_S88:P-rus_282_S89
 OZ037992.1	81870		1		2		seed		28.166666		20.365719		P-rus_259_S173:P-rus_277_S88
